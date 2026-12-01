@@ -153,8 +153,5 @@ Do not move the phone in its mount after calibrating. If you leave the screen, t
 ## Credits
 
 - F1 data: [Jolpica F1 API](https://github.com/jolpica/jolpica-f1)
-- Author: Mohamed, final-year Embedded & Mobile Systems Engineering student, ISET Béja
+- Author: Mohamed Mansouri
 
-## License
-
-Add a license of your choice (for example MIT) before publishing.
