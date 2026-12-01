@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import androidx.core.database.sqlite.transaction
 
 data class Standing(
     val position: Int,
@@ -47,8 +48,7 @@ class DbHelper(context: Context) :
 
     fun saveStandings(list: List<DriverStanding>) {
         val db = writableDatabase
-        db.beginTransaction()
-        try {
+        db.transaction {
             for (s in list) {
                 val name = s.driver.givenName + " " + s.driver.familyName
                 val values = ContentValues().apply {
@@ -57,14 +57,11 @@ class DbHelper(context: Context) :
                     put(C_TEAM, s.constructors.firstOrNull()?.name ?: "-")
                     put(C_POINTS, s.points.toDoubleOrNull() ?: 0.0)
                 }
-                val updated = db.update(TABLE, values, "$C_DRIVER=?", arrayOf(name))
+                val updated = update(TABLE, values, "$C_DRIVER=?", arrayOf(name))
                 if (updated == 0) {
-                    db.insert(TABLE, null, values)
+                    insert(TABLE, null, values)
                 }
             }
-            db.setTransactionSuccessful()
-        } finally {
-            db.endTransaction()
         }
     }
 

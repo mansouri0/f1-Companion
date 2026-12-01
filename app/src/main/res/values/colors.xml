@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="f1_red">#E10600</color>
+    <color name="podium_gold">#C9A227</color>
+    <color name="podium_silver">#9EA0A6</color>
+    <color name="podium_bronze">#B87333</color>
+    <color name="badge_default">#5C5C66</color>
+</resources>
